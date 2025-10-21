@@ -6,63 +6,127 @@ from sklearn.linear_model import LinearRegression
 # -------------------------------
 # Add online full background image
 # -------------------------------
-image_url = "https://www.nobroker.in/blog/wp-content/uploads/2024/04/vibrant-distinction-berger-paint-colour.jpg"
+image_url = "https://www.shutterstock.com/image-illustration/pink-house-icon-isolated-on-260nw-1782113336.jpg"
 
-st.markdown(
-    f"""
-    <style>
-    .stApp {{
-        background-image: url("{image_url}");
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        font-family: 'Segoe UI', sans-serif;
-        color: #212529;
-    }}
+st.markdown(f"""
+<style>
+.stApp {{
+    background-image: url("{image_url}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', sans-serif;
+}}
 
-    /* Floating white card for inputs */
-    .white-card {{
-        background-color: rgba(255,255,255,0.95);
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-        max-width: 650px;
-        margin: 50px auto;
-    }}
+/* Remove floating white box */
+.white-card {{
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+}}
 
-    h1 {{
-        color: #0d6efd;
-        text-align: center;
-        font-weight: bold;
-        margin-bottom: 20px;
-    }}
+/* Heading with hover */
+h1 {{
+    color: #C71585; /* Dark Pink */
+    text-align: center;
+    font-weight: bold;
+    font-size: 46px !important;
+    margin-bottom: 20px;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 0 0 8px rgba(255, 20, 147, 0.5);
+}}
+h1:hover {{
+    color: #FF1493; /* Bright Pink */
+    transform: scale(1.05);
+    text-shadow: 0 0 15px rgba(255, 20, 147, 0.8);
+}}
 
-    .stButton>button {{
-        background-color: #0d6efd;
-        color: white;
-        font-weight: bold;
-        border-radius: 6px;
-        padding: 10px 24px;
-        font-size: 15px;
-        border: none;
-    }}
-    .stButton>button:hover {{
-        background-color: #0b5ed7;
-    }}
+/* Labels */
+label {{
+    font-size: 22px !important;
+    font-weight: bold !important;
+    color: #C71585 !important; 
+    transition: color 0.3s ease, transform 0.3s ease;
+}}
+label:hover {{
+    color: #FF1493 !important; 
+    transform: scale(1.05);
+}}
 
-    .stSuccess {{
-        border: 1px solid #0d6efd;
-        background: #e7f1ff;
-        border-radius: 8px;
-        padding: 12px;
-        font-size: 18px;
-        font-weight: 600;
-        color: #0d6efd;
-    }}
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+/* Input boxes (glass effect for ALL) */
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"],
+.stTextInput input,
+.stDateInput input,
+.stMultiSelect div[data-baseweb="select"] {{
+    background: rgba(255, 192, 203, 0.25) !important; /* Transparent light pink */
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 2px solid rgba(199, 21, 133, 0.6) !important; /* Dark pink border */
+    border-radius: 12px !important;
+    color: #C71585 !important; /* Dark pink text */
+    font-weight: bold !important;
+    font-size: 18px !important;
+    padding: 10px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}}
+
+.stNumberInput input:focus,
+.stSelectbox div[data-baseweb="select"]:focus,
+.stTextInput input:focus,
+.stDateInput input:focus,
+.stMultiSelect div[data-baseweb="select"]:focus {{
+    border-color: #FF1493 !important;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.6) !important;
+}}
+
+.stNumberInput input:hover,
+.stSelectbox div[data-baseweb="select"]:hover,
+.stTextInput input:hover,
+.stDateInput input:hover,
+.stMultiSelect div[data-baseweb="select"]:hover {{
+    transform: scale(1.05);
+}}
+
+/* Predict button */
+.stButton>button {{
+    background: linear-gradient(90deg, #C71585, #FF1493);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 12px 26px;
+    font-size: 18px;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}}
+.stButton>button:hover {{
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.6);
+}}
+
+/* Prediction Result - Glass Effect */
+.stSuccess {{
+    background: rgba(255, 192, 203, 0.25) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 2px solid rgba(199, 21, 133, 0.6) !important;
+    border-radius: 12px !important;
+    padding: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #C71585 !important;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}}
+.stSuccess:hover {{
+    transform: scale(1.03);
+    box-shadow: 0 6px 25px rgba(255, 20, 147, 0.5);
+}}
+</style>
+""", unsafe_allow_html=True)
 
 # -------------------------------
 # Load Dataset
@@ -89,7 +153,7 @@ model.fit(X_train, y_train)
 st.markdown('<div class="white-card">', unsafe_allow_html=True)
 
 st.title("🏡 House Price Prediction App")
-st.write("Professional app to predict Seattle house prices.")
+st.write("")
 
 col1, col2 = st.columns(2)
 
